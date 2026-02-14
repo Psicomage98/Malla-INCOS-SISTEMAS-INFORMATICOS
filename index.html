@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malla Curricular INCOS Sistemas Informáticos</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #252525;
+    }
+    header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background-color: #b71c1c; /* Rojo institucional */
+        color: white;
+        text-align: center;
+        padding: 15px;
+        font-size: 1.5em;
+        font-weight: bold;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+    /*header img {
+        height: 40px;
+    }*/
+    .malla {
+        margin-top: 80px; /* espacio para el header */
+        width: 100%;
+        max-width: 1200px;
+        padding: 20px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column; /* orden natural: 1º, 2º, 3º */
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .anio {
+        margin: 40px 0;
+        padding: 15px;
+        border-radius: 10px;
+        color: #111;
+        position: relative;
+    }
+    .anio h2 {
+        text-align: center;
+        margin-bottom: 15px;
+        color: #fff;
+    }
+    .materias {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    .materia {
+        background-color: #f9f9f9;
+        padding: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        flex: 1 1 200px;
+        text-align: center;
+        transition: background-color 0.4s ease, color 0.4s ease, transform 0.3s ease;
+        border: 1px solid #ccc;
+        color: #222;
+        font-weight: 500;
+        position: relative;
+    }
+    .materia:hover {
+        transform: scale(1.05);
+    }
+    .materia::after {
+        position: absolute;
+        right: 8px;
+        top: 8px;
+        font-size: 1.2em;
+        color: #b71c1c;
+        transition: opacity 0.3s;
+    }
+    .materia.aprobada {
+        background-color: #4caf50;
+        color: #fff;
+        font-weight: bold;
+        transform: scale(1.05);
+    }
+    .materia.aprobada::after {
+        color: #fff;
+    }
+    /* Colores por año */
+    .anio1 { background-color: #b71c1c; }
+    .anio2 { background-color: #0d47a1; }
+    .anio3 { background-color: #616161; }
+
+    /* Flechas divisorias entre bloques */
+    .anio::after {
+        /*content: "⬇️";*/
+        position: absolute;
+        bottom: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 2em;
+        color: #333;
+    }
+    .anio:last-child::after {
+        content: ""; /* no flecha en el último bloque */
+    }
+</style>
+</head>
+<body>
+<header>
+    INCOS - Carrera de Sistemas Informáticos
+</header>
+<div class="malla">
+
+    <!-- Primer Año -->
+    <div class="anio anio1">
+        <h2>Primer Año</h2>
+        <div class="materias">
+            <div class="materia" data-code="PRG-102">PRG-102 Programación 1</div>
+            <div class="materia" data-code="DPW-107">DPW-107 Diseño y programación web 1</div>
+            <div class="materia" data-code="OTM-106">OTM-106 Ofimática</div>
+            <div class="materia" data-code="TSO-105">TSO-105 Sistemas Operativos</div>
+            <div class="materia" data-code="HDC-104">HDC-104 Hardware para computadoras</div>
+            <div class="materia" data-code="MPI-101">MPI-101 Matemáticas para la informática</div>
+            <div class="materia" data-code="INT-103">INT-103 Inglés</div>
+        </div>
+    </div>
+
+    <!-- Segundo Año -->
+    <div class="anio anio2">
+        <h2>Segundo Año</h2>
+        <div class="materias">
+            <div class="materia" data-code="PRG-202" data-prereq="PRG-102">PRG-202 Programación 2</div>
+            <div class="materia" data-code="RDC-204" data-prereq="TSO-105">RDC-204 Redes de computadoras 1</div>
+            <div class="materia" data-code="EDD-203" data-prereq="PRG-202">EDD-203 Estructura de Datos</div>
+            <div class="materia" data-code="DPW-207" data-prereq="DPW-107">DPW-207 Diseño y programación web 2</div>
+            <div class="materia" data-code="EST-201" data-prereq="MPI-101">EST-201 Estadística</div>
+            <div class="materia" data-code="PDM-205" data-prereq="PRG-202">PDM-205 Programación para Dispositivos Móviles</div>
+            <div class="materia" data-code="ADS-206" data-prereq="PRG-202">ADS-206 Análisis y Diseño de Sistemas 1</div>
+            <div class="materia" data-code="BDD-208" data-prereq="PRG-202">BDD-208 Base de Datos 1</div>
+        </div>
+    </div>
+
+    <!-- Tercer Año -->
+    <div class="anio anio3">
+        <h2>Tercer Año</h2>
+        <div class="materias">
+            <div class="materia" data-code="BDD-308" data-prereq="BDD-208">BDD-308 Base de Datos 2</div>
+            <div class="materia" data-code="PDM-307" data-prereq="PDM-205">PDM-307 Programación para Dispositivos Móviles 2</div>
+            <div class="materia" data-code="RDC-304" data-prereq="RDC-204">RDC-304 Redes de computadoras 2</div>
+            <div class="materia" data-code="TMG-305" data-prereq="ALL">TMG-305 Taller de modalidad de graduación</div>
+            <div class="materia" data-code="DPW-302" data-prereq="DPW-207">DPW-302 Diseño y programación web 3</div>
+            <div class="materia" data-code="GMC-303" data-prereq="ADS-206,EDD-203">GMC-303 Gestión y Metodología de software</div>
+            <div class="materia" data-code="ADS-306" data-prereq="ADS-206">ADS-306 Análisis y Diseño de Sistemas 2</div>
+            <div class="materia" data-code="EMP-301">EMP-301 Emprendimiento productivo</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function desmarcarDependientes(code) {
+        document.querySelectorAll('.materia').forEach(m => {
+            const prereq = m.dataset.prereq;
+            if(prereq){
+                const prereqs = prereq.split(',');
+                if(prereqs.includes(code)){
+                    m.classList.remove('aprobada');
+                    localStorage.setItem(m.dataset.code, '');
+                    desmarcarDependientes(m.dataset.code);
+                }
+            }
+        });
+    }
+
+    document.querySelectorAll('.materia').forEach(materia => {
+        const code = materia.dataset.code;
+        if(localStorage.getItem(code) === 'aprobada'){
+            materia.classList.add('aprobada');
+        }
+        materia.addEventListener('click', () => {
+            const prereq = materia.dataset.prereq;
+            if(!materia.classList.contains('aprobada')){ 
+                // Intento de aprobar
+                if(prereq){
+                    if(prereq === "ALL"){
+                        const allFirstSecond = document.querySelectorAll('.anio1 .materia, .anio2 .materia');
+                        const allApproved = Array.from(allFirstSecond).every(m => m.classList.contains('aprobada'));
+                        if(!allApproved){ 
+                            alert("Debes aprobar todas las materias de 1er y 2do año."); 
+                            return; 
+                        }
+                    } else {
+                        const prereqs = prereq.split(',');
+                        for(let p of prereqs){
+                            const req = document.querySelector(`.materia[data-code="${p.trim()}"]`);
+                            if(!req.classList.contains('aprobada')){
+                                alert("Debes aprobar primero: " + p);
+                                return;
+                            }
+                        }
+                    }
+                }
+                materia.classList.add('aprobada');
+                localStorage.setItem(code, 'aprobada');
+            } else {
+                // Desmarcar y quitar dependientes
+                materia.classList.remove('aprobada');
+                localStorage.setItem(code, '');
+                desmarcarDependientes(code);
+            }
+        });
+    });
+</script>
+</body>
+</html>
